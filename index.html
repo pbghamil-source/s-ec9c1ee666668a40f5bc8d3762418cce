@@ -113,7 +113,8 @@ function render(){
   m.innerHTML=({dash,exp,pay,task,out}[tab])();
 }
 function dash(){
-  const C=calc();let h='';
+  const C=calc();let h='<div class="warn">Changes save in this browser. Bookmark this page, or in Chrome tap the three dots and Add to Home screen. If you already logged items in the downloaded file, use Data, then Import backup — that data does not carry over automatically.</div>';
+
   if(!storageOK)h+='<div class="warn">This browser is blocking saving. Open the file in Chrome from your Files app, and use Data → Export backup often.</div>';
   h+=`<div class="card"><h2>Ken net out-of-pocket (today)</h2><div class="big gold">${fmt(C.kenNet)}</div><div class="sub">Fronted ${fmt(C.fronted)} minus ${fmt(C.others)} received from others</div></div>
   <div class="grid"><div class="tile"><div class="sub">Fronted (paid)</div><div class="big">${fmt(C.fronted)}</div></div>
@@ -234,19 +235,6 @@ function importJson(inp){
   f.text().then(t=>{const d=JSON.parse(t);if(!valid(d))throw new Error('Not a hunt backup file');if(!confirm('Replace ALL current data with this backup?'))return;S=Object.assign(clone(SEED),d);closeM();commit('Imported')}).catch(e=>alert('Could not import: '+e.message));
 }
 function resetAll(){if(confirm('Reset everything to the original data? Your changes will be lost.')){S=clone(SEED);closeM();commit('Reset')}}
-
-(function(){
-  try{
-    if(!sessionStorage.getItem('wyTip')){
-      sessionStorage.setItem('wyTip','1');
-      const n=document.createElement('div');
-      n.className='warn';
-      n.textContent='Bookmark this page or use Add to Home screen (Chrome menu). Changes save in this browser. If you already logged items in the downloaded file, use Data, then Import backup.';
-      const main=document.getElementById('main');
-      if(main){main.insertBefore(n, main.firstChild);}
-    }
-  }catch(e){}
-})();
 
 S=load();render();
 </script></body></html>
