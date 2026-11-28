@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1424">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WY Hunt">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>WY Antelope Hunt 2027 (Phone)</title>
+<style>
+:root{--bg:#0e1424;--panel:#161e33;--panel2:#1c2640;--line:#2a3555;--text:#eef1f8;--muted:#9aa6c4;--gold:#d4b25a;--green:#3fbf7f;--red:#ef5d5d;--blue:#7fa2ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,Roboto,"Segoe UI",Arial,sans-serif;padding-bottom:84px;overflow-x:hidden}
+header{position:sticky;top:0;z-index:20;background:#121a30;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{font:700 1.05rem Georgia,serif;color:var(--gold);flex:1}
+header small{display:block;color:var(--muted);font:.72rem system-ui}
+.btn{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:600 1rem inherit;font-family:inherit}
+.btn.pri{background:var(--gold);color:#18140a;border-color:var(--gold)}
+.btn.dan{color:var(--red)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:.9rem}
+main{padding:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.big{font:700 1.7rem Georgia,serif}.sub{color:var(--muted);font-size:.82rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--panel2);border-radius:12px;padding:12px}
+.tile .big{font-size:1.25rem}
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .l{flex:1;min-width:0}.row .r{text-align:right;white-space:nowrap}
+.tt{font-weight:600;word-break:break-word}
+.pill{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin-right:4px}
+.pill.paid{color:var(--green);border-color:var(--green)}.pill.planned{color:var(--gold);border-color:var(--gold)}
+.bar{height:8px;background:var(--panel2);border-radius:5px;overflow:hidden;margin:6px 0}
+.bar>i{display:block;height:100%;background:var(--green)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#121a30;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:60px;background:none;border:0;color:var(--muted);font:600 .68rem inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button span{font-size:1.3rem}
+nav button.on{color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:600 .9rem inherit;font-family:inherit}
+.chip.on{background:var(--gold);color:#18140a;border-color:var(--gold)}
+.fab{position:fixed;right:14px;bottom:76px;z-index:25;min-height:56px;padding:0 20px;border-radius:28px;background:var(--gold);color:#18140a;border:0;font:700 1rem inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:flex-end}
+.sheet{background:var(--panel);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;border-top:1px solid var(--gold)}
+.sheet h3{color:var(--gold);margin-bottom:10px}
+label{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:1rem inherit;font-family:inherit}
+textarea{min-height:80px}
+.acts{display:flex;gap:10px;margin-top:16px}.acts .btn{flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:var(--panel2);border:1px solid var(--gold);padding:10px 16px;border-radius:12px;z-index:99}
+.warn{background:#3a2a10;border:1px solid var(--amber,#f0b43c);color:#f0b43c;padding:10px;border-radius:10px;margin-bottom:10px;font-size:.85rem}
+.kv{padding:10px 0;border-top:1px solid var(--line)}.kv b{display:block;color:var(--muted);font-size:.75rem;font-weight:600}
+.hide{display:none}
+</style></head><body>
+<header><div style="flex:1"><h1>🦌 WY Antelope Hunt 2027</h1><small id="sub"></small></div><button class="btn sm" onclick="menu()">☰ Data</button></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="modal"></div>
+<script type="application/json" id="seed-data">{"assumptions":{"tagPrice":341,"procFee":0.025,"stampPrice":21.5},"hunters":[{"name":"Ken Hamil","organizer":"Yes"},{"name":"Alan Hamil","organizer":""},{"name":"Rodney Hembree","organizer":""},{"name":"Mike Carter","organizer":""},{"name":"Skip Hill","organizer":""}],"expenses":[{"id":1,"date":"2025-10-05","vendor":"Wyoming Professional Hunters","category":"Outfitter Deposit","description":"Hunt deposit: $1,000 x 5 hunters (3 Day 2 on 1 antelope hunt)","amount":5000,"paidBy":"Ken Hamil","allocation":"All Hunters","status":"Paid","receipt":"","notes":"Date 10/5/2025 as recorded in old tracker; Ken's deposit letter is dated 10/13/2025 and contract note appears to read \"Dep of $5000 rec 10-19-25\". Contract says deposit = 1/2 of price ($7,062.50) but $5,000 was sent/accepted."},{"id":2,"date":"2025-10-10","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2025 NR antelope preference point - Ken Hamil ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Ken Hamil","status":"Paid","receipt":"","notes":"Old file lumped all 5 as $158.90 dated 9/1/2025; receipts are dated Oct 10-11, 2025."},{"id":3,"date":"2025-10-11","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2025 NR antelope preference point - Alan Hamil ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Alan Hamil","status":"Paid","receipt":"","notes":"Old file lumped all 5 as $158.90 dated 9/1/2025; receipts are dated Oct 10-11, 2025."},{"id":4,"date":"2025-10-11","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2025 NR antelope preference point - Rodney Hembree ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Rodney Hembree","status":"Paid","receipt":"","notes":"Old file lumped all 5 as $158.90 dated 9/1/2025; receipts are dated Oct 10-11, 2025."},{"id":5,"date":"2025-10-11","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2025 NR antelope preference point - Mike Carter ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Mike Carter","status":"Paid","receipt":"","notes":"Old file lumped all 5 as $158.90 dated 9/1/2025; receipts are dated Oct 10-11, 2025."},{"id":6,"date":"2025-10-10","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2025 NR antelope preference point - Skip Hill ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Skip Hill","status":"Paid","receipt":"","notes":"Old file lumped all 5 as $158.90 dated 9/1/2025; receipts are dated Oct 10-11, 2025."},{"id":7,"date":"2026-07-01","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2026 NR antelope preference point - Ken Hamil ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Ken Hamil","status":"Paid","receipt":"","notes":"Receipt dated 7/1/2026. Old file lumped all 5 as $158.90."},{"id":8,"date":"2026-07-01","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2026 NR antelope preference point - Alan Hamil ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Alan Hamil","status":"Paid","receipt":"","notes":"Receipt dated 7/1/2026. Old file lumped all 5 as $158.90."},{"id":9,"date":"2026-07-01","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2026 NR antelope preference point - Rodney Hembree ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Rodney Hembree","status":"Paid","receipt":"","notes":"Receipt dated 7/1/2026. Old file lumped all 5 as $158.90."},{"id":10,"date":"2026-07-01","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2026 NR antelope preference point - Mike Carter ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Mike Carter","status":"Paid","receipt":"","notes":"Receipt dated 7/1/2026. Old file lumped all 5 as $158.90."},{"id":11,"date":"2026-07-01","vendor":"WY Game & Fish (ELS online)","category":"Preference Points","description":"2026 NR antelope preference point - Skip Hill ($31.00 + 2.5% processing fee)","amount":31.78,"paidBy":"Ken Hamil","allocation":"Skip Hill","status":"Paid","receipt":"","notes":"Receipt dated 7/1/2026. Old file lumped all 5 as $158.90."},{"id":12,"date":"2027-01-02","vendor":"WY Game & Fish (ELS online)","category":"Licenses/Tags","description":"2027 NR antelope license application - Ken Hamil (contract $341 + est. 2.5% WGFD processing fee)","amount":349.53,"paidBy":"Ken Hamil","allocation":"Ken Hamil","status":"Planned","receipt":"","notes":"Application opens ~Jan 2 (2026 schedule: Jan 2 - Jun 1, results Jun 18). Fee refunded to card if unsuccessful in draw. Replace with actual receipt amount."},{"id":13,"date":"2027-01-02","vendor":"WY Game & Fish (ELS online)","category":"Licenses/Tags","description":"2027 NR antelope license application - Alan Hamil (contract $341 + est. 2.5% WGFD processing fee)","amount":349.53,"paidBy":"Ken Hamil","allocation":"Alan Hamil","status":"Planned","receipt":"","notes":"Application opens ~Jan 2 (2026 schedule: Jan 2 - Jun 1, results Jun 18). Fee refunded to card if unsuccessful in draw. Replace with actual receipt amount."},{"id":14,"date":"2027-01-02","vendor":"WY Game & Fish (ELS online)","category":"Licenses/Tags","description":"2027 NR antelope license application - Rodney Hembree (contract $341 + est. 2.5% WGFD processing fee)","amount":349.53,"paidBy":"Ken Hamil","allocation":"Rodney Hembree","status":"Planned","receipt":"","notes":"Application opens ~Jan 2 (2026 schedule: Jan 2 - Jun 1, results Jun 18). Fee refunded to card if unsuccessful in draw. Replace with actual receipt amount."},{"id":15,"date":"2027-01-02","vendor":"WY Game & Fish (ELS online)","category":"Licenses/Tags","description":"2027 NR antelope license application - Mike Carter (contract $341 + est. 2.5% WGFD processing fee)","amount":349.53,"paidBy":"Ken Hamil","allocation":"Mike Carter","status":"Planned","receipt":"","notes":"Application opens ~Jan 2 (2026 schedule: Jan 2 - Jun 1, results Jun 18). Fee refunded to card if unsuccessful in draw. Replace with actual receipt amount."},{"id":16,"date":"2027-01-02","vendor":"WY Game & Fish (ELS online)","category":"Licenses/Tags","description":"2027 NR antelope license application - Skip Hill (contract $341 + est. 2.5% WGFD processing fee)","amount":349.53,"paidBy":"Ken Hamil","allocation":"Skip Hill","status":"Planned","receipt":"","notes":"Application opens ~Jan 2 (2026 schedule: Jan 2 - Jun 1, results Jun 18). Fee refunded to card if unsuccessful in draw. Replace with actual receipt amount."},{"id":17,"date":"2027-06-18","vendor":"WY Game & Fish","category":"Conservation Stamp","description":"WY conservation stamp - Ken Hamil (needed if license drawn)","amount":21.5,"paidBy":"Ken Hamil","allocation":"Ken Hamil","status":"Planned","receipt":"","notes":"$21.50 per WGFD receipt text; required for each licensed hunter unless they already hold a valid/lifetime stamp. Charged after draw if added to application. Set to 0 if not needed."},{"id":18,"date":"2027-06-18","vendor":"WY Game & Fish","category":"Conservation Stamp","description":"WY conservation stamp - Alan Hamil (needed if license drawn)","amount":21.5,"paidBy":"Ken Hamil","allocation":"Alan Hamil","status":"Planned","receipt":"","notes":"$21.50 per WGFD receipt text; required for each licensed hunter unless they already hold a valid/lifetime stamp. Charged after draw if added to application. Set to 0 if not needed."},{"id":19,"date":"2027-06-18","vendor":"WY Game & Fish","category":"Conservation Stamp","description":"WY conservation stamp - Rodney Hembree (needed if license drawn)","amount":21.5,"paidBy":"Ken Hamil","allocation":"Rodney Hembree","status":"Planned","receipt":"","notes":"$21.50 per WGFD receipt text; required for each licensed hunter unless they already hold a valid/lifetime stamp. Charged after draw if added to application. Set to 0 if not needed."},{"id":20,"date":"2027-06-18","vendor":"WY Game & Fish","category":"Conservation Stamp","description":"WY conservation stamp - Mike Carter (needed if license drawn)","amount":21.5,"paidBy":"Ken Hamil","allocation":"Mike Carter","status":"Planned","receipt":"","notes":"$21.50 per WGFD receipt text; required for each licensed hunter unless they already hold a valid/lifetime stamp. Charged after draw if added to application. Set to 0 if not needed."},{"id":21,"date":"2027-06-18","vendor":"WY Game & Fish","category":"Conservation Stamp","description":"WY conservation stamp - Skip Hill (needed if license drawn)","amount":21.5,"paidBy":"Ken Hamil","allocation":"Skip Hill","status":"Planned","receipt":"","notes":"$21.50 per WGFD receipt text; required for each licensed hunter unless they already hold a valid/lifetime stamp. Charged after draw if added to application. Set to 0 if not needed."},{"id":22,"date":"2027-09-26","vendor":"Wyoming Professional Hunters","category":"Outfitter Balance","description":"Hunt balance: 5 x $2,825 = $14,125 less $5,000 deposit","amount":9125,"paidBy":"Ken Hamil","allocation":"All Hunters","status":"Planned","receipt":"","notes":"Due ON OR BEFORE 9/26/2027 (contract). Certified check, cashier's check or money order unless personal check pre-approved."},{"id":23,"date":"","vendor":"TBD","category":"Travel (Flights/Gas)","description":"Travel to Wyoming (flights/rental/gas) - TBD","amount":null,"paidBy":"Ken Hamil","allocation":"All Hunters","status":"Planned","receipt":"","notes":"Placeholder. Contract: client provides transportation to meeting point. Nearest airport likely Casper (CPR). Set allocation per hunter if each pays own."},{"id":24,"date":"","vendor":"TBD","category":"Lodging","description":"Lodging outside outfitter package (e.g. travel nights) - TBD","amount":null,"paidBy":"Ken Hamil","allocation":"All Hunters","status":"Planned","receipt":"","notes":"Placeholder. Letter says hunt includes food & lodging; confirm whether arrival night 9/25 is covered."},{"id":25,"date":"","vendor":"TBD","category":"Meat Processing/Taxidermy","description":"Meat processing / cape & horn transport - TBD","amount":null,"paidBy":"Ken Hamil","allocation":"All Hunters","status":"Planned","receipt":"","notes":"Placeholder. Client pays per contract; usually per hunter - set allocation to that hunter."},{"id":26,"date":"","vendor":"TBD","category":"Food/Gratuities","description":"Guide gratuities - TBD","amount":null,"paidBy":"Ken Hamil","allocation":"All Hunters","status":"Planned","receipt":"","notes":"Placeholder."}],"payments":[{"id":1,"date":"2025-10-10","fromRecorded":"Alan Hamil","hunter":"Alan Hamil","amount":500,"method":"Venmo","forWhat":"General share","notes":""},{"id":2,"date":"2025-10-11","fromRecorded":"Alan Hamil","hunter":"Alan Hamil","amount":500,"method":"Venmo","forWhat":"General share","notes":""},{"id":3,"date":"2025-10-18","fromRecorded":"Rodney Hembree","hunter":"Rodney Hembree","amount":1000,"method":"Cash","forWhat":"General share","notes":""},{"id":4,"date":"2025-10-12","fromRecorded":"Skip Hill","hunter":"Skip Hill","amount":1000,"method":"Venmo","forWhat":"General share","notes":""},{"id":5,"date":"2025-10-12","fromRecorded":"Ken Hamil (self)","hunter":"Ken Hamil","amount":1000,"method":"Check","forWhat":"General share","notes":"Ken's share Purpose not specified beyond \"Ken's share\"; equals the $1,000/hunter deposit."},{"id":6,"date":"2025-09-01","fromRecorded":"Ken Hamil (self)","hunter":"Ken Hamil","amount":31.78,"method":"Card","forWhat":"Preference Points","notes":"Pref points - own share Date carried over as recorded; matching WGFD receipt is dated 10/10/2025."},{"id":7,"date":"2026-07-01","fromRecorded":"Ken Hamil (self)","hunter":"Ken Hamil","amount":31.78,"method":"Card","forWhat":"Preference Points","notes":"Pref points - own share Date carried over as recorded; matching WGFD receipt is dated 7/1/2026."},{"id":8,"date":"2026-07-15","fromRecorded":"Alan Hamil","hunter":"Alan Hamil","amount":500,"method":"Venmo","forWhat":"General share","notes":"New payment - added Aug 2026; exact date assumed mid-July 2026 (per old file note) - update if different."}],"tasks":[{"id":1,"task":"Buy WY Antelope Preference Point (2025)","hunter":"All","due":"2025-09-01","status":"Done","completed":"2025-10-11","notes":"Purchase individually on WY Game & Fish site. Receipts: Ken & Skip 10/10/2025, Alan/Rodney/Mike 10/11/2025 ($31.78 each)."},{"id":2,"task":"Buy WY Antelope Preference Point (2026)","hunter":"All","due":"2026-07-01","status":"Done","completed":"2026-07-01","notes":"Updated from Pending: all 5 receipts dated 7/1/2026 ($31.78 each)."},{"id":3,"task":"Pay outfitter deposit ($5,000) & sign contract","hunter":"All","due":"2025-10-19","status":"Done","completed":"2025-10-19","notes":"Contract signed 10/19/2025; letter dated 10/13/2025."},{"id":4,"task":"Collect personal info for each hunter for the January tag applications","hunter":"All","due":"2026-12-15","status":"Pending","completed":"","notes":"Details are kept off this phone app (see the spreadsheet on the laptop)."},{"id":5,"task":"Confirm Mike Carter's WGFD profile address","hunter":"Mike Carter","due":"2026-12-15","status":"Pending","completed":"","notes":"Check the address on Mike's Game & Fish profile before the January application (details kept off this app)."},{"id":6,"task":"Verify hunter safety cards (required if born after Jan 1, 1966)","hunter":"All","due":"2027-08-31","status":"Pending","completed":"","notes":"Contract client obligation #3; WGFD requires proof of hunter safety."},{"id":7,"task":"Submit 2027 WY NR antelope license application - Ken Hamil","hunter":"Ken Hamil","due":"2027-01-02","status":"Pending","completed":"","notes":"Old task \"Buy WY Antelope Tag 2027\" (1/2/2027, reminder late Dec 2026). $341 per contract, paid by card. Use 2 preference points."},{"id":8,"task":"Submit 2027 WY NR antelope license application - Alan Hamil","hunter":"Alan Hamil","due":"2027-01-02","status":"Pending","completed":"","notes":"Old task \"Buy WY Antelope Tag 2027\" (1/2/2027, reminder late Dec 2026). $341 per contract, paid by card. Use 2 preference points."},{"id":9,"task":"Submit 2027 WY NR antelope license application - Rodney Hembree","hunter":"Rodney Hembree","due":"2027-01-02","status":"Pending","completed":"","notes":"Old task \"Buy WY Antelope Tag 2027\" (1/2/2027, reminder late Dec 2026). $341 per contract, paid by card. Use 2 preference points."},{"id":10,"task":"Submit 2027 WY NR antelope license application - Mike Carter","hunter":"Mike Carter","due":"2027-01-02","status":"Pending","completed":"","notes":"Old task \"Buy WY Antelope Tag 2027\" (1/2/2027, reminder late Dec 2026). $341 per contract, paid by card. Use 2 preference points."},{"id":11,"task":"Submit 2027 WY NR antelope license application - Skip Hill","hunter":"Skip Hill","due":"2027-01-02","status":"Pending","completed":"","notes":"Old task \"Buy WY Antelope Tag 2027\" (1/2/2027, reminder late Dec 2026). $341 per contract, paid by card. Use 2 preference points."},{"id":12,"task":"WGFD antelope application deadline (last day to apply/modify/withdraw)","hunter":"All","due":"2027-06-01","status":"Pending","completed":"","notes":"Projected from 2026 schedule (Jan 2 - Jun 1). Confirm 2027 dates."},{"id":13,"task":"Check draw results; buy conservation stamps if needed","hunter":"All","due":"2027-06-18","status":"Pending","completed":"","notes":"2026 results posted Jun 18; licenses mailed ~3 weeks later. Unsuccessful = fee refunded, deposit NOT refunded (contract)."},{"id":14,"task":"Confirm with Bo: draw strategy / tag instructions","hunter":"All","due":"","status":"Pending","completed":"","notes":"Asked in 10/13/2025 letter; no reply on file."},{"id":15,"task":"Get alternate emergency contact from outfitter","hunter":"All","due":"","status":"Pending","completed":"","notes":"Asked in 10/13/2025 letter."},{"id":16,"task":"Prairie dog hunt option (if tag out early / extra day)","hunter":"All","due":"","status":"Pending","completed":"","notes":"Asked in 10/13/2025 letter."},{"id":17,"task":"Advise outfitter of any physical limits, health, dietary needs","hunter":"All","due":"2027-08-31","status":"Pending","completed":"","notes":"Contract client obligation #2."},{"id":18,"task":"Final Payment to Outfitter ($9,125)","hunter":"Ken Hamil","due":"2027-09-26","status":"Pending","completed":"","notes":"Was \"Confirm timeline with Bo Raines\" in the HTML app. Contract: on or before hunt start (9/26/2027); certified/cashier's check or money order."},{"id":19,"task":"Collect remaining reimbursements from each hunter","hunter":"All","due":"2027-09-01","status":"Pending","completed":"","notes":"See Dashboard balances (projected)."},{"id":20,"task":"Travel Bookings (Flights/Hotel/Vehicle)","hunter":"All","due":"","status":"Pending","completed":"","notes":"From HTML app: watch fares to Casper (CPR) if flying. Client provides own transport to meeting point."},{"id":21,"task":"Lodging for travel nights (if not covered)","hunter":"All","due":"","status":"Pending","completed":"","notes":"Placeholder - confirm whether 9/25 arrival night is included."},{"id":22,"task":"Arrange meat processing / cape & horn transport","hunter":"All","due":"","status":"Pending","completed":"","notes":"Client pays per contract."},{"id":23,"task":"Arrive in Wyoming","hunter":"All","due":"2027-09-25","status":"Pending","completed":"","notes":"Per 10/13/2025 letter."},{"id":24,"task":"Hunt Dates (Sept 26-28, 2027)","hunter":"All","due":"2027-09-26","status":"Pending","completed":"","notes":"Wyoming Professional Hunters - Bo Raines."},{"id":25,"task":"Buy 2027 preference point if unsuccessful in draw","hunter":"All","due":"2027-10-31","status":"N/A","completed":"","notes":"Only if not drawn. Pref point window Jul 1 - Oct 31/Nov 2; points must be bought at least every 2 years to retain."}],"keyDates":[{"label":"Jan 2027 tag applications open (projected)","date":"2027-01-02"},{"label":"Antelope application deadline (projected from 2026)","date":"2027-06-01"},{"label":"Draw results (projected from 2026)","date":"2027-06-18"},{"label":"Arrive Wyoming","date":"2027-09-25"},{"label":"Outfitter balance due (on/before)","date":"2027-09-26"},{"label":"Hunt","date":"2027-09-26"}],"outfitter":[["Company","Wyoming Professional Hunters"],["Contact","Bo Raines"],["Phone","307-247-6226"],["Address","PO Box 1901, Mills, WY 82644"],["Website","wyomingprofessionalhunters.com"],["Hunt Dates","Sept 26-28, 2027"],["Arrival","Sept 25, 2027 (per Ken's 10/13/2025 letter to Bo)"],["Hunt type","3 DAY 2 ON 1 ANTELOPE HUNT (contract)"],["Client on contract","\"Hamil Group of 5\" (handwritten); signed by Ken Hamil"],["Contract date","10/19/2025 (signed by outfitter and Ken)"],["Price per hunter","$2,825"],["Group total (5 hunters)","$14,125"],["Deposit terms","Contract: deposit of one half of total price at signing. Actually paid: $1,000/hunter = $5,000 (letter). Handwritten note on contract appears to read \"Dep of $5000 rec 10-19-25\"."],["Balance terms","Balance due ON OR BEFORE the hunt start date (9/26/2027); certified check, cashier's check or money order unless personal check pre-approved by outfitter."],["License (tag) cost","$341.00 per hunter, paid by credit card with the online WGFD antelope application (contract)."],["Refund policy","No refund of deposit if a hunter can't participate or is unsuccessful in the license draw; deposit is held for future hunt dates."],["Included (outfitter)","Licensed/insured outfitter; camp facilities & equipment; 1 licensed guide per 4 hunters unless agreed otherwise (contract title says 2 on 1); field care of cape, horns & meat until delivered to processor/taxidermist; all transportation during hunting; food & lodging (per Ken's letter). No harvest guarantee."],["Client responsibilities","Hunter safety card if born after Jan 1, 1966; advise outfitter of physical limits/health/diet; own transportation to meeting point; personal gear (clothing, binoculars, firearm, ammo); follow WY game laws; pay ALL meat processing and cape/horn transportation (even if meat donated)."],["Trophy fees","None listed in contract."],["Open questions to Bo","From 10/13/2025 letter: confirm 2-point draw strategy / tag instructions; prairie dog hunt option if tag out early or extra day; alternate emergency contact. No reply on file."]],"lists":{"hunters":["Ken Hamil","Alan Hamil","Rodney Hembree","Mike Carter","Skip Hill"],"categories":["Outfitter Deposit","Outfitter Balance","Preference Points","Licenses/Tags","Conservation Stamp","Travel (Flights/Gas)","Lodging","Food/Gratuities","Meat Processing/Taxidermy","Ammo/Range","Other"],"statuses":["Paid","Planned"],"methods":["Venmo","Cash","Check","Card","Zelle","Other"],"forWhat":["General share","Outfitter Deposit","Outfitter Balance","Preference Points","Licenses/Tags","Conservation Stamp","Travel","Other"],"taskStatus":["Pending","In Progress","Done","N/A"]}}</script>
+<script>
+'use strict';
+const KEY='wyAntelopePhone.v1';
+const SEED=JSON.parse(document.getElementById('seed-data').textContent);
+let S,tab='dash',storageOK=true,filt={exp:'All',pay:'All',task:'Open'};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const r2=n=>Math.round(n*100)/100;
+const fmt=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fdate(i){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(i||'');return m?(+m[2])+'/'+(+m[3])+'/'+m[1]:'TBD'}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function daysTo(i){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(i||'');if(!m)return null;return Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(...today().split('-').map((x,k)=>k==1?x-1:+x)))/864e5)}
+function nextId(a){return a.reduce((m,x)=>Math.max(m,x.id||0),0)+1}
+function valid(d){return d&&Array.isArray(d.expenses)&&Array.isArray(d.payments)&&Array.isArray(d.tasks)&&Array.isArray(d.hunters)}
+function load(){try{const t=localStorage.getItem(KEY);if(t){const d=JSON.parse(t);if(valid(d))return d}}catch(e){storageOK=false}return clone(SEED)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}catch(e){storageOK=false}}
+function commit(msg){save();render();toast(storageOK?(msg||'Saved'):'⚠ Could not save on this browser')}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+const ken=()=>{const o=S.hunters.find(h=>/^y/i.test(h.organizer||''));return o?o.name:S.hunters[0].name};
+const names=()=>S.hunters.map(h=>h.name);
+function alloc(e,n){if(e.amount==null||e.amount==='')return 0;return e.allocation==='All Hunters'?num(e.amount)/S.hunters.length:(e.allocation===n?num(e.amount):0)}
+function calc(){
+  const k=ken(),C={};
+  C.fronted=S.expenses.filter(e=>e.paidBy===k&&e.status==='Paid').reduce((s,e)=>s+num(e.amount),0);
+  C.planned=S.expenses.filter(e=>e.status==='Planned').reduce((s,e)=>s+num(e.amount),0);
+  C.projected=C.fronted+C.planned;
+  C.others=S.payments.filter(p=>p.hunter&&p.hunter!==k).reduce((s,p)=>s+num(p.amount),0);
+  C.self=S.payments.filter(p=>p.hunter===k).reduce((s,p)=>s+num(p.amount),0);
+  C.received=C.others+C.self;C.kenNet=C.fronted-C.others;
+  C.per=names().map(n=>{
+    const shareNow=S.expenses.filter(e=>e.status==='Paid').reduce((s,e)=>s+alloc(e,n),0);
+    const shareProj=S.expenses.reduce((s,e)=>s+alloc(e,n),0);
+    let paid=S.payments.filter(p=>p.hunter===n).reduce((s,p)=>s+num(p.amount),0);
+    if(n!==k)paid+=S.expenses.filter(e=>e.paidBy===n&&e.status==='Paid').reduce((s,e)=>s+num(e.amount),0);
+    return {name:n,shareNow,shareProj,paid,bal:r2(shareNow-paid),balProj:r2(shareProj-paid)};
+  });
+  return C;
+}
+const TABS=[['dash','📊','Home'],['exp','💰','Expenses'],['pay','💸','Payments'],['task','✅','Tasks'],['out','🏕️','Outfitter']];
+function renderNav(){document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+function go(t){tab=t;window.scrollTo(0,0);render()}
+function render(){
+  renderNav();
+  const d=daysTo('2027-09-26');
+  document.getElementById('sub').textContent=(d!=null&&d>0?d+' days to the hunt · ':'')+(storageOK?'changes save on this phone':'⚠ not saving');
+  const m=document.getElementById('main');
+  m.innerHTML=({dash,exp,pay,task,out}[tab])();
+}
+function dash(){
+  const C=calc();let h='';
+  if(!storageOK)h+='<div class="warn">This browser is blocking saving. Open the file in Chrome from your Files app, and use Data → Export backup often.</div>';
+  h+=`<div class="card"><h2>Ken net out-of-pocket (today)</h2><div class="big gold">${fmt(C.kenNet)}</div><div class="sub">Fronted ${fmt(C.fronted)} minus ${fmt(C.others)} received from others</div></div>
+  <div class="grid"><div class="tile"><div class="sub">Fronted (paid)</div><div class="big">${fmt(C.fronted)}</div></div>
+  <div class="tile"><div class="sub">Received (incl. Ken's share)</div><div class="big green">${fmt(C.received)}</div></div>
+  <div class="tile"><div class="sub">Planned</div><div class="big">${fmt(C.planned)}</div></div>
+  <div class="tile"><div class="sub">Projected total</div><div class="big">${fmt(C.projected)}</div></div></div>
+  <div class="card" style="margin-top:12px"><h2>Balance per hunter</h2>`;
+  C.per.forEach(p=>{const pct=p.shareNow?Math.min(100,Math.max(0,p.paid/p.shareNow*100)):0;
+    const st=p.bal>0.005?`<span class="red">Owes ${fmt(p.bal)}</span>`:p.bal<-0.005?`<span class="green">Credit ${fmt(-p.bal)}</span>`:'<span class="green">Paid up</span>';
+    h+=`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span class="tt">${esc(p.name)}</span><b>${st}</b></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="sub">Paid ${fmt(p.paid)} of ${fmt(p.shareNow)} share now · projected share ${fmt(p.shareProj)} (${fmt(p.balProj)} left)</div>
+    <div style="margin-top:8px"><button class="btn sm" onclick="payForm(null,'${esc(p.name).replace(/'/g,'')}')">+ Payment from ${esc(p.name.split(' ')[0])}</button></div></div>`});
+  h+='</div><div class="card"><h2>Key dates</h2>';
+  S.keyDates.forEach(k=>{const dd=daysTo(k.date);h+=`<div class="row"><div class="l">${esc(k.label)}</div><div class="r">${fdate(k.date)}<div class="sub">${dd==null?'':dd>0?dd+' days':dd===0?'today':'past'}</div></div></div>`});
+  return h+'</div>';
+}
+function chips(key,opts){return '<div class="chips">'+opts.map(o=>`<button class="chip ${filt[key]===o?'on':''}" onclick="filt['${key}']='${o}';render()">${o}</button>`).join('')+'</div>'}
+function exp(){
+  const C=calc();let list=S.expenses.slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.id-b.id);
+  if(filt.exp!=='All')list=list.filter(e=>e.status===filt.exp);
+  let h=`<div class="card"><h2>Expenses</h2><div class="sub">Paid ${fmt(C.fronted)} · Planned ${fmt(C.planned)} · Projected ${fmt(C.projected)}</div></div>`+chips('exp',['All','Paid','Planned']);
+  h+='<div class="card">'+(list.map(e=>`<div class="row" onclick="expForm(${e.id})"><div class="l"><div class="tt">${esc(e.description||e.category)}</div><div class="sub">${fdate(e.date)} · ${esc(e.category)} · ${esc(e.allocation)}</div><span class="pill ${e.status==='Paid'?'paid':'planned'}">${esc(e.status)}</span><span class="pill">by ${esc((e.paidBy||'').split(' ')[0])}</span></div><div class="r tt">${e.amount==null||e.amount===''?'TBD':fmt(num(e.amount))}</div></div>`).join('')||'<div class="sub">Nothing here.</div>')+'</div>';
+  return h+'<button class="fab" onclick="expForm()">+ Expense</button>';
+}
+function pay(){
+  const C=calc();let list=S.payments.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
+  if(filt.pay!=='All')list=list.filter(p=>p.hunter===filt.pay);
+  let h=`<div class="card"><h2>Payments to Ken</h2><div class="sub">${S.payments.length} entries · ${fmt(C.others)} from others · ${fmt(C.self)} Ken's own share · ${fmt(C.received)} total</div></div>`+chips('pay',['All'].concat(names().map(n=>n)));
+  h+='<div class="card">'+(list.map(p=>`<div class="row" onclick="payForm(${p.id})"><div class="l"><div class="tt">${esc(p.hunter)}</div><div class="sub">${fdate(p.date)} · ${esc(p.method||'')} · ${esc(p.forWhat||'')}</div>${p.notes?`<div class="sub">${esc(p.notes)}</div>`:''}</div><div class="r tt green">${fmt(num(p.amount))}</div></div>`).join('')||'<div class="sub">No payments logged.</div>')+'</div>';
+  return h+'<button class="fab" onclick="payForm()">+ Payment</button>';
+}
+function task(){
+  let list=S.tasks.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.id-b.id);
+  if(filt.task==='Open')list=list.filter(t=>t.status!=='Done'&&t.status!=='N/A');else if(filt.task==='Done')list=list.filter(t=>t.status==='Done');
+  let h=chips('task',['Open','Done','All']);
+  h+='<div class="card">'+(list.map(t=>`<div class="row"><div class="l" onclick="taskForm(${t.id})"><div class="tt">${esc(t.task)}</div><div class="sub">Due ${fdate(t.due)} · ${esc(t.hunter||'All')} · ${esc(t.status)}</div></div><div class="r"><button class="btn sm" onclick="toggleTask(${t.id})">${t.status==='Done'?'↩ Reopen':'✔ Done'}</button></div></div>`).join('')||'<div class="sub">Nothing here.</div>')+'</div>';
+  return h+'<button class="fab" onclick="taskForm()">+ Task</button>';
+}
+function out(){
+  return '<div class="card"><h2>Outfitter &amp; contract</h2>'+S.outfitter.map(r=>`<div class="kv"><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join('')+'</div>';
+}
+/* ---- forms ---- */
+const opt=(l,s)=>l.map(o=>`<option ${o===s?'selected':''}>${esc(o)}</option>`).join('');
+function sheet(html){document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div class="sheet">${html}</div></div>`}
+function closeM(){document.getElementById('modal').innerHTML=''}
+const $=id=>document.getElementById(id);
+function expForm(id){
+  const e=id?S.expenses.find(x=>x.id===id):{date:today(),category:S.lists.categories[0],description:'',amount:'',paidBy:ken(),allocation:'All Hunters',status:'Paid'};
+  sheet(`<h3>${id?'Edit':'Add'} expense</h3>
+  <label>Description</label><input id="f_desc" value="${esc(e.description)}">
+  <label>Amount ($) — leave blank if TBD</label><input id="f_amt" type="number" step="0.01" inputmode="decimal" value="${e.amount==null?'':esc(e.amount)}">
+  <label>Date</label><input id="f_date" type="date" value="${esc(e.date)}">
+  <label>Category</label><select id="f_cat">${opt(S.lists.categories,e.category)}</select>
+  <label>Status</label><select id="f_st">${opt(['Paid','Planned'],e.status)}</select>
+  <label>Paid by</label><select id="f_by">${opt(names(),e.paidBy)}</select>
+  <label>Split</label><select id="f_al">${opt(['All Hunters'].concat(names()),e.allocation)}</select>
+  <div class="acts">${id?'<button class="btn dan" onclick="delExp('+id+')">Delete</button>':''}<button class="btn" onclick="closeM()">Cancel</button><button class="btn pri" onclick="saveExp(${id||0})">Save</button></div>`);
+}
+function saveExp(id){
+  const a=$('f_amt').value.trim();
+  const o={description:$('f_desc').value.trim(),amount:a===''?null:num(a),date:$('f_date').value,category:$('f_cat').value,status:$('f_st').value,paidBy:$('f_by').value,allocation:$('f_al').value};
+  if(!o.description){toast('Add a description');return}
+  if(id){Object.assign(S.expenses.find(x=>x.id===id),o)}else{o.id=nextId(S.expenses);o.vendor='';o.receipt='';o.notes='';S.expenses.push(o)}
+  closeM();commit('Expense saved');
+}
+function delExp(id){if(confirm('Delete this expense?')){S.expenses=S.expenses.filter(x=>x.id!==id);closeM();commit('Deleted')}}
+function payForm(id,who){
+  const p=id?S.payments.find(x=>x.id===id):{date:today(),hunter:who||names().find(n=>n!==ken()),amount:'',method:S.lists.methods[0],forWhat:'General share',notes:''};
+  sheet(`<h3>${id?'Edit':'Log'} payment</h3>
+  <label>From</label><select id="p_h">${opt(names(),p.hunter)}</select>
+  <label>Amount ($)</label><input id="p_amt" type="number" step="0.01" inputmode="decimal" value="${esc(p.amount)}">
+  <label>Date</label><input id="p_date" type="date" value="${esc(p.date)}">
+  <label>Method</label><select id="p_m">${opt(S.lists.methods,p.method)}</select>
+  <label>For</label><select id="p_f">${opt(S.lists.forWhat,p.forWhat)}</select>
+  <label>Notes</label><textarea id="p_n">${esc(p.notes)}</textarea>
+  <div class="acts">${id?'<button class="btn dan" onclick="delPay('+id+')">Delete</button>':''}<button class="btn" onclick="closeM()">Cancel</button><button class="btn pri" onclick="savePay(${id||0})">Save</button></div>`);
+}
+function savePay(id){
+  const a=num($('p_amt').value);if(!a){toast('Enter an amount');return}
+  const h=$('p_h').value;
+  const o={hunter:h,fromRecorded:h,amount:a,date:$('p_date').value,method:$('p_m').value,forWhat:$('p_f').value,notes:$('p_n').value.trim()};
+  if(id)Object.assign(S.payments.find(x=>x.id===id),o);else{o.id=nextId(S.payments);S.payments.push(o)}
+  closeM();commit('Payment saved');
+}
+function delPay(id){if(confirm('Delete this payment?')){S.payments=S.payments.filter(x=>x.id!==id);closeM();commit('Deleted')}}
+function taskForm(id){
+  const t=id?S.tasks.find(x=>x.id===id):{task:'',hunter:'All',due:'',status:'Pending',notes:''};
+  sheet(`<h3>${id?'Edit':'Add'} task</h3>
+  <label>Task</label><input id="t_t" value="${esc(t.task)}">
+  <label>Who</label><select id="t_h">${opt(['All'].concat(names()),t.hunter)}</select>
+  <label>Due</label><input id="t_d" type="date" value="${esc(t.due)}">
+  <label>Status</label><select id="t_s">${opt(S.lists.taskStatus,t.status)}</select>
+  <label>Notes</label><textarea id="t_n">${esc(t.notes)}</textarea>
+  <div class="acts">${id?'<button class="btn dan" onclick="delTask('+id+')">Delete</button>':''}<button class="btn" onclick="closeM()">Cancel</button><button class="btn pri" onclick="saveTask(${id||0})">Save</button></div>`);
+}
+function saveTask(id){
+  const o={task:$('t_t').value.trim(),hunter:$('t_h').value,due:$('t_d').value,status:$('t_s').value,notes:$('t_n').value.trim()};
+  if(!o.task){toast('Add a task');return}
+  if(o.status==='Done')o.completed=today();
+  if(id)Object.assign(S.tasks.find(x=>x.id===id),o);else{o.id=nextId(S.tasks);S.tasks.push(o)}
+  closeM();commit('Task saved');
+}
+function delTask(id){if(confirm('Delete this task?')){S.tasks=S.tasks.filter(x=>x.id!==id);closeM();commit('Deleted')}}
+function toggleTask(id){const t=S.tasks.find(x=>x.id===id);if(t.status==='Done'){t.status='Pending';t.completed=''}else{t.status='Done';t.completed=today()}commit('Updated')}
+/* ---- data menu ---- */
+function menu(){sheet(`<h3>Data / Backup</h3>
+  <div class="sub">Changes save automatically on this phone, in this browser. Export a backup now and then.</div>
+  <div class="acts" style="flex-direction:column"><button class="btn pri" onclick="exportJson()">⬇ Export backup (JSON)</button>
+  <button class="btn" onclick="$('imp').click()">⬆ Import backup (JSON)</button>
+  <button class="btn dan" onclick="resetAll()">Reset to original data</button><button class="btn" onclick="closeM()">Close</button></div>
+  <input type="file" id="imp" accept=".json,application/json" class="hide" onchange="importJson(this)">`)}
+function exportJson(){
+  try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='wy_antelope_phone_backup_'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Backup downloaded')}catch(e){alert('Export failed: '+e.message)}
+}
+function importJson(inp){
+  const f=inp.files[0];if(!f)return;
+  f.text().then(t=>{const d=JSON.parse(t);if(!valid(d))throw new Error('Not a hunt backup file');if(!confirm('Replace ALL current data with this backup?'))return;S=Object.assign(clone(SEED),d);closeM();commit('Imported')}).catch(e=>alert('Could not import: '+e.message));
+}
+function resetAll(){if(confirm('Reset everything to the original data? Your changes will be lost.')){S=clone(SEED);closeM();commit('Reset')}}
+
+(function(){
+  try{
+    if(!sessionStorage.getItem('wyTip')){
+      sessionStorage.setItem('wyTip','1');
+      const n=document.createElement('div');
+      n.className='warn';
+      n.textContent='Bookmark this page or use Add to Home screen (Chrome menu). Changes save in this browser. If you already logged items in the downloaded file, use Data, then Import backup.';
+      const main=document.getElementById('main');
+      if(main){main.insertBefore(n, main.firstChild);}
+    }
+  }catch(e){}
+})();
+
+S=load();render();
+</script></body></html>
