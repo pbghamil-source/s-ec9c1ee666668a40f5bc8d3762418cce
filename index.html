@@ -109,7 +109,8 @@ function calc(){
     const shareProj=S.expenses.reduce((s,e)=>s+alloc(e,n),0);
     let paid=S.payments.filter(p=>p.hunter===n).reduce((s,p)=>s+num(p.amount),0);
     if(n!==k)paid+=S.expenses.filter(e=>e.paidBy===n&&e.status==='Paid').reduce((s,e)=>s+num(e.amount),0);
-    return {name:n,shareNow,shareProj,paid,bal:r2(shareNow-paid),balProj:r2(shareProj-paid)};
+    const balProj=r2(shareProj-paid);
+    return {name:n,shareNow,shareProj,paid,bal:r2(shareNow-paid),balProj,amountLeft:Math.max(0,balProj)};
   });
   return C;
 }
@@ -132,12 +133,12 @@ function dash(){
   <div class="tile"><div class="sub">Received (incl. Ken's share)</div><div class="big green">${fmt(C.received)}</div></div>
   <div class="tile"><div class="sub">Planned</div><div class="big">${fmt(C.planned)}</div></div>
   <div class="tile"><div class="sub">Projected total</div><div class="big">${fmt(C.projected)}</div></div></div>
-  <div class="card" style="margin-top:12px"><h2>Balance per hunter</h2>`;
-  C.per.forEach(p=>{const pct=p.shareNow?Math.min(100,Math.max(0,p.paid/p.shareNow*100)):0;
-    const st=p.bal>0.005?`<span class="red">Owes ${fmt(p.bal)}</span>`:p.bal<-0.005?`<span class="green">Credit ${fmt(-p.bal)}</span>`:'<span class="green">Paid up</span>';
-    h+=`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span class="tt">${esc(p.name)}</span><b>${st}</b></div>
+  <div class="card" style="margin-top:12px"><h2>Amount left per hunter</h2><div class="sub">Amount left = full trip share (paid and planned costs) minus what the hunter has paid. ${S.expenses.some(e=>e.amount==null||e.amount==='')?'Costs still TBD, such as travel, are not included.':''}</div>`;
+  C.per.forEach(p=>{const pct=p.shareProj?Math.min(100,Math.max(0,p.paid/p.shareProj*100)):0;
+    const st=`<span class="${p.amountLeft>0.005?'red':'green'}">Amount left: ${fmt(p.amountLeft)}</span>`;
+    h+=`<div class="row hunter-balance" data-hunter="${esc(p.name)}" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tt">${esc(p.name)}</span><b>${st}</b></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="sub">Paid ${fmt(p.paid)} of ${fmt(p.shareNow)} share now · projected share ${fmt(p.shareProj)} (${fmt(p.balProj)} left)</div>
+    <div class="sub">Paid ${fmt(p.paid)} of ${fmt(p.shareProj)} full trip share</div>
     <div style="margin-top:8px"><button class="btn sm" onclick="payForm(null,'${esc(p.name).replace(/'/g,'')}')">+ Payment from ${esc(p.name.split(' ')[0])}</button></div></div>`});
   h+='</div><div class="card"><h2>Key dates</h2>';
   S.keyDates.forEach(k=>{const dd=daysTo(k.date);h+=`<div class="row"><div class="l">${esc(k.label)}</div><div class="r">${fdate(k.date)}<div class="sub">${dd==null?'':dd>0?dd+' days':dd===0?'today':'past'}</div></div></div>`});
@@ -155,6 +156,7 @@ function pay(){
   const C=calc();let list=S.payments.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
   if(filt.pay!=='All')list=list.filter(p=>p.hunter===filt.pay);
   let h=`<div class="card"><h2>Payments to Ken</h2><div class="sub">${S.payments.length} entries · ${fmt(C.others)} from others · ${fmt(C.self)} Ken's own share · ${fmt(C.received)} total</div></div>`+chips('pay',['All'].concat(names().map(n=>n)));
+  h+='<div class="card" id="payAmountLeft">'+C.per.filter(p=>filt.pay==='All'||p.name===filt.pay).map(p=>'<div class="kv" data-hunter="'+esc(p.name)+'"><b>'+esc(p.name)+'</b>Amount left: '+fmt(p.amountLeft)+'</div>').join('')+'</div>';
   h+='<div class="card">'+(list.map(p=>`<div class="row" onclick="payForm(${p.id})"><div class="l"><div class="tt">${esc(p.hunter)}</div><div class="sub">${fdate(p.date)} · ${esc(p.method||'')} · ${esc(p.forWhat||'')}</div>${p.notes?`<div class="sub">${esc(p.notes)}</div>`:''}</div><div class="r tt green">${fmt(num(p.amount))}</div></div>`).join('')||'<div class="sub">No payments logged.</div>')+'</div>';
   return h+'<button class="fab" onclick="payForm()">+ Payment</button>';
 }
